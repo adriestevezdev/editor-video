@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>HyprCut</title>
+    <link rel="stylesheet" href="/static/styles.css?v=20260517-preview-autosize" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <div class="brand">
+          <span class="brand-mark">H</span>
+          <div>
+            <h1>HyprCut</h1>
+            <p>Editor local para recortar, montar y exportar MP4</p>
+          </div>
+        </div>
+        <div class="top-actions">
+          <label class="file-button">
+            <input id="fileInput" type="file" accept="video/*,image/png,image/jpeg,image/webp,image/gif" multiple />
+            Importar medios
+          </label>
+        </div>
+      </header>
+
+      <main class="workspace">
+        <section class="preview-panel">
+          <div class="preview-frame">
+            <div id="previewStage" class="preview-stage">
+              <video id="video" preload="metadata" playsinline hidden></video>
+              <img id="imagePreview" class="image-preview" alt="" hidden />
+              <div id="previewTransform" class="preview-transform" hidden>
+                <span class="preview-transform-handle preview-transform-nw" data-handle="nw"></span>
+                <span class="preview-transform-handle preview-transform-ne" data-handle="ne"></span>
+                <span class="preview-transform-handle preview-transform-sw" data-handle="sw"></span>
+                <span class="preview-transform-handle preview-transform-se" data-handle="se"></span>
+              </div>
+            </div>
+            <div id="emptyPreview" class="empty-preview">
+              <strong>Importa un medio</strong>
+              <span>Arrastra videos o imagenes a la timeline para montarlos.</span>
+            </div>
+          </div>
+        </section>
+
+        <aside class="side-panel">
+          <section class="tool-section">
+            <div class="section-title">
+              <h2>Exportar</h2>
+              <span id="totalDuration">00:00.000</span>
+            </div>
+            <label>
+              Nombre MP4
+              <input id="outputName" type="text" value="hyprcut-export.mp4" />
+            </label>
+            <button id="exportButton" class="primary" type="button">Exportar MP4</button>
+            <div id="exportStatus" class="status-line">Esperando clips.</div>
+            <div id="exportProgress" class="export-progress" hidden>
+              <div class="export-progress-track">
+                <span id="exportProgressBar"></span>
+              </div>
+              <div id="exportProgressText" class="export-progress-text">0%</div>
+            </div>
+            <a id="downloadLink" class="download-link" href="#" hidden>Descargar exportación</a>
+          </section>
+
+          <section class="tool-section library-section">
+            <div class="section-title">
+              <h2>Biblioteca</h2>
+              <span id="libraryCount">0</span>
+            </div>
+            <div id="libraryList" class="library-list"></div>
+          </section>
+        </aside>
+
+        <section class="timeline-panel">
+          <div class="timeline-header">
+            <div>
+              <h2>Timeline</h2>
+              <p id="clipCount">Importa un vídeo para empezar</p>
+            </div>
+            <div class="timeline-time">
+              <span id="currentTime">00:00.000</span>
+              <span>/</span>
+              <span id="duration">00:00.000</span>
+            </div>
+            <div class="timeline-actions">
+              <button id="zoomOutButton" type="button">-</button>
+              <button id="zoomFitButton" type="button">100%</button>
+              <button id="zoomInButton" type="button">+</button>
+              <button id="duplicateButton" type="button">Duplicar clip</button>
+              <button id="clearTimelineButton" type="button">Limpiar</button>
+            </div>
+          </div>
+          <div id="timeline" class="timeline" aria-label="Timeline de clips"></div>
+        </section>
+      </main>
+    </div>
+
+    <template id="clipTemplate">
+      <article class="clip" draggable="true">
+        <div class="clip-thumbs"></div>
+        <div class="clip-waveform"></div>
+        <div class="clip-body">
+          <div class="clip-top">
+            <strong class="clip-title"></strong>
+            <span class="clip-duration"></span>
+          </div>
+        </div>
+      </article>
+    </template>
+
+    <script src="/static/app.js?v=20260517-preview-autosize" defer></script>
+  </body>
+</html>

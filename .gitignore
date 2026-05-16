@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+
+data/library.json
+media/uploads/*
+media/exports/*
+media/thumbnails/*
+media/waveforms/*
+
+!media/uploads/.gitkeep
+!media/exports/.gitkeep
+!media/thumbnails/.gitkeep
+!media/waveforms/.gitkeep
